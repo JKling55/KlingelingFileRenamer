@@ -1,9 +1,12 @@
 Einfaches Tool zum Umbenennen von Dateien in Form eines Text-Editors.
 Es bietet Suchen/Ersetzen, einen Makro-Recorder sowie ein Ersetzungsmechanismus mit Hilfe
-von regulären Ausdrücken
+von regulÃ¤ren AusdrÃ¼cken
 
 Version 1.0.1
-Voraussetzungen Windows 8 oder höher
+Voraussetzungen Windows 8 oder hÃ¶her
+
+Windows kann beim ersten Start eine Warnung anzeigen, weil diese kostenlose Version nicht digital signiert ist.
+Das Programm arbeitet lokal und greift nicht das Internet zu.
 
 ##################################
 
@@ -13,3 +16,6 @@ regular expressions
 
 Version 1.0.1
 System requirements: Windows 8 or later
+
+Windows may display a warning when you first start the programme because this free version is not digitally signed.
+The programme runs locally and does not access the internet.
