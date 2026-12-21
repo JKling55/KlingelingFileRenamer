@@ -576,7 +576,7 @@ namespace KlingelingFileRenamer
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fehler beim Lesen von '{path}':\n{ex.Message}");
+                MessageBox.Show($"Error reading '{path}':\n{ex.Message}");
             }
         }
 
@@ -606,13 +606,13 @@ namespace KlingelingFileRenamer
             {
                 _currentDirectory = null;
                 _originalFileNames = new List<string>();
-                SetEditorTextWithoutColorizing("(kein Zugriff auf dieses Verzeichnis)");
+                SetEditorTextWithoutColorizing("(no access to this directory)");
             }
             catch (Exception ex)
             {
                 _currentDirectory = null;
                 _originalFileNames = new List<string>();
-                MessageBox.Show($"Fehler beim Lesen von '{path}':\n{ex.Message}");
+                MessageBox.Show($"Error reading '{path}':\n{ex.Message}");
             }
 
             // Save only if the selection was made by the user, not while we are
@@ -634,7 +634,7 @@ namespace KlingelingFileRenamer
             {
                 // Registry access can fail in exceptional cases (e.g. group policies) -
                 // then we simply do not save.
-                MessageBox.Show($"Fehler beim Schreiben von '{path}' in Registry:\n{ex.Message}");
+                MessageBox.Show($"Error writing '{path}' to the registry:\n{ex.Message}");
             }
         }
 
@@ -1052,14 +1052,14 @@ namespace KlingelingFileRenamer
         {
             if (_currentDirectory == null)
             {
-                MessageBox.Show("Bitte zuerst ein Verzeichnis auswaehlen.", "Klingeling File Renamer",
+                MessageBox.Show("Please select a directory first.", "Klingeling File Renamer",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             if (_originalFileNames.Count == 0)
             {
-                MessageBox.Show("Keine Dateien in diesem Verzeichnis.", "Klingeling File Renamer",
+                MessageBox.Show("There are no files in this directory.", "Klingeling File Renamer",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -1075,8 +1075,8 @@ namespace KlingelingFileRenamer
             if (currentNames.Count != _originalFileNames.Count)
             {
                 MessageBox.Show(
-                    "Die Anzahl der Zeilen stimmt nicht mehr mit der Anzahl der Dateien ueberein.\n" +
-                    "Bitte das Verzeichnis neu laden (F5) und erneut versuchen.",
+                    "The number of lines no longer matches the number of files.\n" +
+                    "Please reload the directory (F5) and try again.",
                     "Klingeling File Renamer", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -1088,7 +1088,7 @@ namespace KlingelingFileRenamer
                 if (string.IsNullOrWhiteSpace(currentNames[i]))
                 {
                     MessageBox.Show(
-                        $"Zeile {i + 1} ist leer - das ist nicht erlaubt.\nBitte korrigieren und erneut versuchen.",
+                        $"Line {i + 1} is empty - this is not allowed.\nPlease correct it and try again.",
                         "Klingeling File Renamer", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -1104,7 +1104,7 @@ namespace KlingelingFileRenamer
 
             if (changes.Count == 0)
             {
-                MessageBox.Show("Keine Aenderungen vorhanden.", "Klingeling File Renamer",
+                MessageBox.Show("There are no changes.", "Klingeling File Renamer",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -1114,8 +1114,8 @@ namespace KlingelingFileRenamer
             var invalidNames = changes.Where(c => c.NewName.IndexOfAny(invalidChars) >= 0).ToList();
             if (invalidNames.Count > 0)
             {
-                string list = string.Join("\n", invalidNames.Select(c => $"'{c.NewName}' enthaelt ungueltige Zeichen"));
-                MessageBox.Show($"Folgende neue Dateinamen sind ungueltig:\n\n{list}",
+                string list = string.Join("\n", invalidNames.Select(c => $"'{c.NewName}' contains invalid characters"));
+                MessageBox.Show($"The following new file names are invalid:\n\n{list}",
                     "Klingeling File Renamer", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -1133,7 +1133,7 @@ namespace KlingelingFileRenamer
             {
                 string list = string.Join("\n", duplicates);
                 MessageBox.Show(
-                    $"Folgende Dateinamen wuerden doppelt vergeben:\n\n{list}\n\nBitte eindeutige Namen verwenden.",
+                    $"The following file names would be assigned twice:\n\n{list}\n\nPlease use unique names.",
                     "Klingeling File Renamer", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -1167,7 +1167,7 @@ namespace KlingelingFileRenamer
                     {
                         if (File.Exists(newFullPath))
                         {
-                            errors.Add($"{oldName} -> {newName}: Zieldatei existiert bereits.");
+                            errors.Add($"{oldName} -> {newName}: Target file already exists.");
                             continue;
                         }
 
@@ -1183,7 +1183,7 @@ namespace KlingelingFileRenamer
             if (errors.Count > 0)
             {
                 MessageBox.Show(
-                    "Einige Dateien konnten nicht umbenannt werden:\n\n" + string.Join("\n", errors),
+                    "Some files could not be renamed:\n\n" + string.Join("\n", errors),
                     "Klingeling File Renamer", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
